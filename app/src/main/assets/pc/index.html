@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arrival Desk Live</title><link rel="stylesheet" href="/pc.css"></head>
+<body>
+<header><div><h1>Arrival Desk Live</h1><span>Capture lab 0.3</span></div><div id="connection" role="status">Not paired</div></header>
+<section class="notice">Lab only · unencrypted local connection. Use specimen documents on an authorized isolated network. Never scan guest IDs here.</section>
+<form id="pair"><label for="code">Phone pairing code</label><input id="code" type="password" autocomplete="off" maxlength="12" minlength="12" required placeholder="12 characters"><button type="submit">Connect</button><span id="pairResult" role="status"></span></form>
+<main id="workspace" hidden>
+  <div class="view-col">
+    <section class="panel"><div class="heading"><h2>Phone camera</h2><span id="dimensions"></span></div>
+      <div id="camera" class="camera"><div id="waiting">Waiting for camera frames…</div><img id="live" hidden alt="Live frame from the phone"><div id="guide" hidden></div><div id="reticle" hidden></div></div>
+      <p class="muted">Click the preview to focus at that point.</p>
+    </section>
+    <section class="panel"><div class="heading"><h2>MRZ recognition region</h2><span id="cropSize"></span></div><div class="crop"><div id="cropWaiting">Available during MRZ recognition</div><img id="crop" hidden alt="Region cropped for MRZ recognition"></div><p class="muted">Region before each reader’s own preprocessing.</p></section>
+  </div>
+  <aside>
+    <section class="panel"><div class="heading"><h2>Scan</h2><button id="disconnect" class="secondary">Disconnect</button></div>
+      <div class="two"><label>Document mode<select id="mode" data-control><option>Auto</option><option>TD3</option><option>TD2</option><option>TD1</option><option>Barcode</option><option>Portrait</option></select></label><label>MRZ reader<select id="engine" data-control><option>Adaptive</option><option>Grid</option><option>Grid flat</option><option>OCR-B</option><option>ML Kit</option></select></label></div>
+      <div class="two"><button id="scan" data-control>Start scan</button><button id="next" data-control class="secondary">Next document</button></div>
+      <div class="status" id="status">Waiting for scanner</div><p id="details" class="muted"></p>
+    </section>
+    <section class="panel"><h2>Camera controls</h2><div id="focusState" class="status"></div>
+      <div class="three"><button id="refocus" data-control>Refocus</button><button id="lock" data-control class="secondary">Lock focus</button><button id="auto" data-control class="secondary">Auto</button></div>
+      <label class="range-label">Zoom <output id="zoomValue">—</output><input id="zoom" data-control type="range" step=".01"></label>
+      <label class="range-label">Exposure <output id="evValue">—</output><input id="ev" data-control type="range" step="1"></label>
+      <label class="range-label">Manual focus <output id="manualValue">—</output><input id="manual" data-control type="range" min="0" max="1" step=".01"></label><div class="range-end"><span>Far</span><span>Near</span></div>
+      <label class="check"><input id="torch" data-control type="checkbox"> Flashlight</label><label class="check"><input id="assist" data-control type="checkbox"> Auto-refocus assist (experimental)</label>
+      <p id="commandResult" role="status" class="muted"></p>
+    </section>
+    <section class="panel"><h2>Image quality</h2><div class="metrics"><div><span>Sharpness</span><strong id="sharpness">—</strong></div><div><span>Brightness</span><strong id="brightness">—</strong></div><div><span>Contrast</span><strong id="contrast">—</strong></div></div><p class="muted">Relative readings, not a guarantee of recognition. Compare on the same document and camera.</p></section>
+  </aside>
+</main>
+<script src="/pc.js" defer></script></body></html>
